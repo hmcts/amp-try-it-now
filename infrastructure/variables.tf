@@ -19,7 +19,7 @@ variable "common_tags" {
 variable "jenkins_AAD_objectId" {}
 
 variable "team_contact" {
-  default = "#api-marketplace-tech"
+  default = "#amp-ci-alerts"
 }
 
 variable "aks_subscription_id" {}
