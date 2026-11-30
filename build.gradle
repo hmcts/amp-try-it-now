@@ -121,7 +121,7 @@ dependencies {
   implementation 'com.fasterxml.jackson.dataformat:jackson-dataformat-yaml'
 
   // Token validation. The same library verifies both realms - only the key source differs.
-  implementation 'com.nimbusds:nimbus-jose-jwt:10.10'
+  implementation 'com.nimbusds:nimbus-jose-jwt:10.11'
 
   implementation 'io.micrometer:micrometer-registry-prometheus'
   implementation 'org.owasp.encoder:encoder:1.6.0'
