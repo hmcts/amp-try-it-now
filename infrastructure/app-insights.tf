@@ -1,4 +1,3 @@
-# Own workspace: terraform-module-application-insights always uses the shared hmcts-<env> one, readable by every CNP team.
 resource "azurerm_log_analytics_workspace" "this" {
   name                = "${var.product}-${var.component}-${var.env}"
   location            = var.location
@@ -9,20 +8,30 @@ resource "azurerm_log_analytics_workspace" "this" {
   tags                = local.tags
 }
 
-resource "azurerm_application_insights" "this" {
-  name                = "${var.product}-${var.component}-${var.env}"
-  location            = var.location
-  resource_group_name = azurerm_resource_group.rg.name
-  application_type    = "java"
-  workspace_id        = azurerm_log_analytics_workspace.this.id
-  tags                = local.tags
+module "application_insights" {
+  source = "git@github.com:hmcts/terraform-module-application-insights?ref=4.x"
+
+  env                  = var.env
+  product              = var.product
+  override_name        = "${var.product}-${var.component}-${var.env}"
+  resource_group_name  = azurerm_resource_group.rg.name
+  location             = var.location
+  application_type     = "java"
+  sampling_percentage  = 100
+  daily_data_cap_in_gb = var.log_analytics_daily_quota_gb
+  common_tags          = local.tags
+}
+
+moved {
+  from = azurerm_application_insights.this
+  to   = module.application_insights.azurerm_application_insights.this
 }
 
 # Whole agent config as one secret, so each environment points APPLICATIONINSIGHTS_CONFIGURATION_FILE at its own mount path.
 resource "azurerm_key_vault_secret" "app_insights_config" {
   name = "app-insights-config"
   value = jsonencode({
-    connectionString = azurerm_application_insights.this.connection_string
+    connectionString = module.application_insights.connection_string
     role             = { name = "${var.product}-${var.component}" }
     sampling = {
       percentage = 100
