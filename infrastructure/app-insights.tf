@@ -17,6 +17,15 @@ moved {
   to   = module.application_insights.azurerm_application_insights.this
 }
 
+# The resource group lock refuses deletes, so stop managing the old workspace instead of destroying it.
+removed {
+  from = azurerm_log_analytics_workspace.this
+
+  lifecycle {
+    destroy = false
+  }
+}
+
 # Whole agent config as one secret, so each environment points APPLICATIONINSIGHTS_CONFIGURATION_FILE at its own mount path.
 resource "azurerm_key_vault_secret" "app_insights_config" {
   name = "app-insights-config"
