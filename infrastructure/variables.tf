@@ -59,3 +59,8 @@ variable "create_managed_identity" {
 variable "log_analytics_daily_quota_gb" {
   default = 1
 }
+
+variable "alert_limit_reached" {
+  description = "Create the App Insights daily cap alert as a log search alert, where the subscription has used its 100 activity log alerts"
+  default     = false
+}
