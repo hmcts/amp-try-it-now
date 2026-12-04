@@ -3,5 +3,4 @@ pgsql_sku           = "B_Standard_B1ms"
 pgsql_subnet_suffix = "expanded"
 vault_name          = "amp-try-it-now-sbox"
 
-# First environment on Postgres 18; demo, aat and prod follow once this has been checked.
 pgsql_version = "18"
