@@ -104,7 +104,7 @@ module "postgresql_flexible" {
     { name : "tryitnow" }
   ]
 
-  pgsql_version = "16"
+  pgsql_version = var.pgsql_version
   pgsql_sku     = var.pgsql_sku
 }
 
