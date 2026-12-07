@@ -4,4 +4,7 @@ pgsql_subnet_suffix = "expanded"
 
 alert_limit_reached = true
 
+service_alerts_enabled     = true
+no_telemetry_alert_enabled = true
+
 pgsql_version = "18"

@@ -68,3 +68,13 @@ variable "alert_limit_reached" {
   description = "Create the App Insights daily cap alert as a log search alert, where the subscription has used its 100 activity log alerts"
   default     = false
 }
+
+variable "service_alerts_enabled" {
+  description = "Whether the Try It Now server error alert posts to the team Slack channel. Needs service-api-marketplace's action group in the same environment."
+  default     = false
+}
+
+variable "no_telemetry_alert_enabled" {
+  description = "Whether to alert when Try It Now sends no telemetry; only where it is deployed and already sends it"
+  default     = false
+}
