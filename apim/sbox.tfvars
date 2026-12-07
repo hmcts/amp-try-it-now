@@ -66,6 +66,16 @@ apim_products = {
     published                     = true
     product_access_control_groups = ["developers", "administrators", "guests"]
   }
+
+  hrds = {
+    name = "try-it-now-cp-crime-hearing-results"
+
+    subscription_required         = true
+    subscriptions_limit           = 20
+    approval_required             = false
+    published                     = true
+    product_access_control_groups = ["developers", "administrators", "guests"]
+  }
 }
 
 # ─── Entra validation ─────────────────────────────────────────────────────────────────────────
@@ -196,6 +206,24 @@ apis = {
 
     # amp-api-try-pcr, created by external-entra-id#85.
     entra_audience      = "0085bb75-4f9c-4d89-a878-3a908e1c5a7d"
+    required_roles      = ["app.read"]
+    try_it_auth_headers = true
+  }
+
+  hrds = {
+    openapi_spec_path = "../contracts/try-it-now-sandbox.openapi.yml"
+    expose_paths      = ["/scenarios"]
+    merge_spec_path   = "../contracts/hrds-document-subscription.openapi.yml"
+
+    display_name = "Try It Now — Crime Hearing Results Document Subscription"
+    path         = "amp/try/hrds"
+
+    service_url = "https://amp-try-it-now.sandbox.platform.hmcts.net/hrds"
+
+    subscription_required = true
+
+    # amp-api-try-hrds, created by external-entra-id#91.
+    entra_audience      = "db705224-6151-4c4b-8cd1-a34f930cea50"
     required_roles      = ["app.read"]
     try_it_auth_headers = true
   }
