@@ -11,4 +11,9 @@ def type = "java"
 def product = "amp"
 def component = "try-slc"
 
-withNightlyPipeline(type, product, component) {}
+withNightlyPipeline(type, product, component) {
+  // Fortify on Demand static scan. It reads fortify-on-demand-username and fortify-on-demand-password
+  // (our FoD login and PAT) from amp-try-it-now-aat, and the release ID from config/fortify-client.properties.
+  // The vault is named because the library's default, built from the component, is not this repo's vault
+  enableFortifyScan('amp-try-it-now-aat')
+}
