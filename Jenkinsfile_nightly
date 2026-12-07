@@ -11,4 +11,6 @@ def type = "java"
 def product = "amp"
 def component = "try-slc"
 
-withNightlyPipeline(type, product, component) {}
+withNightlyPipeline(type, product, component) {
+  enableFortifyScan('amp-try-it-now-aat')
+}
