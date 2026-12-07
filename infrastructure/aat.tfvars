@@ -3,3 +3,5 @@ pgsql_sku           = "GP_Standard_D2s_v3"
 pgsql_subnet_suffix = "expanded"
 
 alert_limit_reached = true
+
+pgsql_version = "18"
