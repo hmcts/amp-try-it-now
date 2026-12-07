@@ -8,3 +8,4 @@ create_managed_identity = false
 log_analytics_daily_quota_gb = 5
 
 pgsql_version = "18"
+pgsql_sku     = "GP_Standard_D2ds_v5"
