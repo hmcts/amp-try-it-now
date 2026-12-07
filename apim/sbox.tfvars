@@ -56,6 +56,16 @@ apim_products = {
     published                     = true
     product_access_control_groups = ["developers", "administrators", "guests"]
   }
+
+  pcr = {
+    name = "try-it-now-cp-crime-results-pcr"
+
+    subscription_required         = true
+    subscriptions_limit           = 20
+    approval_required             = false
+    published                     = true
+    product_access_control_groups = ["developers", "administrators", "guests"]
+  }
 }
 
 # ─── Entra validation ─────────────────────────────────────────────────────────────────────────
@@ -168,6 +178,24 @@ apis = {
 
     # amp-api-try-dl, created by external-entra-id#52.
     entra_audience      = "b8faaf57-466a-4d5d-8a4b-33114575d4e5"
+    required_roles      = ["app.read"]
+    try_it_auth_headers = true
+  }
+
+  pcr = {
+    openapi_spec_path = "../contracts/try-it-now-sandbox.openapi.yml"
+    expose_paths      = ["/scenarios"]
+    merge_spec_path   = "../contracts/pcr-hearing-results.openapi.yml"
+
+    display_name = "Try It Now — Crime Results Prison Court Register"
+    path         = "amp/try/pcr"
+
+    service_url = "https://amp-try-it-now.sandbox.platform.hmcts.net/pcr"
+
+    subscription_required = true
+
+    # amp-api-try-pcr, created by external-entra-id#85.
+    entra_audience      = "0085bb75-4f9c-4d89-a878-3a908e1c5a7d"
     required_roles      = ["app.read"]
     try_it_auth_headers = true
   }
