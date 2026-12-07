@@ -78,3 +78,8 @@ variable "no_telemetry_alert_enabled" {
   description = "Whether to alert when Try It Now sends no telemetry; only where it is deployed and already sends it"
   default     = false
 }
+
+variable "alert_only_in_cluster_hours" {
+  description = "Only raise the no-telemetry alert while the platform runs non-prod clusters (weekdays 07:00 to 19:00 UTC)"
+  default     = false
+}

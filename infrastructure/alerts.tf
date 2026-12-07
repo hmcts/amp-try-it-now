@@ -8,6 +8,10 @@ data "azurerm_monitor_action_group" "slack" {
 }
 
 locals {
+  # Outside prod the platform shuts AKS down from 20:00 to 06:30 and at weekends, so silence then is expected.
+  # 07:00 to 19:00 UTC, Monday to Friday, sits inside cluster hours in both GMT and BST.
+  cluster_hours = var.alert_only_in_cluster_hours ? "| where dayofweek(now()) between (1d .. 5d) and hourofday(now()) between (7 .. 18)" : ""
+
   # Each query returns rows only while its condition holds.
   service_alerts = {
     server-errors = {
@@ -30,6 +34,7 @@ locals {
       query       = <<-EOT
         datatable(App: string) ["${var.product}-${var.component}"]
         | join kind = leftanti (union requests, customMetrics, traces | distinct App = cloud_RoleName) on App
+        ${local.cluster_hours}
       EOT
     }
   }

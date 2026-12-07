@@ -4,7 +4,9 @@ pgsql_subnet_suffix = "expanded"
 
 alert_limit_reached = true
 
-service_alerts_enabled     = true
-no_telemetry_alert_enabled = true
+# Outside prod the cluster is shut down overnight and at weekends, when no-telemetry would otherwise fire every 15 minutes.
+service_alerts_enabled      = true
+no_telemetry_alert_enabled  = true
+alert_only_in_cluster_hours = true
 
 pgsql_version = "18"

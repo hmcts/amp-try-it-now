@@ -4,3 +4,8 @@ pgsql_subnet_suffix = "expanded"
 vault_name          = "amp-try-it-now-sbox"
 
 pgsql_version = "18"
+
+# Outside prod the cluster is shut down overnight and at weekends, when no-telemetry would otherwise fire every 15 minutes.
+service_alerts_enabled      = true
+no_telemetry_alert_enabled  = true
+alert_only_in_cluster_hours = true
