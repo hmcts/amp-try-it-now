@@ -82,6 +82,15 @@ locals {
     )
   }
 
+  # Shared parameters, which pcr's contract references by $ref. Same reasoning as responses.
+  combined_parameters = {
+    for api_key, api in var.apis :
+    api_key => merge(
+      try(local.api_specs[api_key].components.parameters, {}),
+      try(local.merge_specs[api_key].components.parameters, {})
+    )
+  }
+
   # info and servers come from the sandbox contract. APIM overrides the backend with service_url
   # anyway, so the demonstrated spec's templated server block is deliberately dropped - it names
   # a host that does not exist and a {version} variable nothing here substitutes.
@@ -93,7 +102,8 @@ locals {
         try(local.api_specs[api_key].components, {}),
         { schemas = local.combined_schemas[api_key] },
         # Filtered rather than branched, so APIs without responses keep an identical document.
-        { for section, value in { responses = local.combined_responses[api_key] } : section => value if length(value) > 0 }
+        { for section, value in { responses = local.combined_responses[api_key] } : section => value if length(value) > 0 },
+        { for section, value in { parameters = local.combined_parameters[api_key] } : section => value if length(value) > 0 }
       )
     })
   }

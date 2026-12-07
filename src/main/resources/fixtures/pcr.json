@@ -1,0 +1,864 @@
+{
+  "apiId": "pcr",
+  "scenarios": [
+    {
+      "operationId": "getPcrHearingResults",
+      "method": "GET",
+      "path": "/cases/TIN-ACTIVE-01/hearings/c95ea2d2-0845-40d9-adbe-71ac88af4962/defendants/86fc543b-4090-43f3-bd6d-8c1522844c99",
+      "scenarioId": "case-markers-and-results",
+      "status": 200,
+      "summary": "Domestic-violence marker with case/defendant-level results.",
+      "body": [
+        {
+          "courtApplications": [],
+          "custodyLocation": {
+            "custodyType": "Prison",
+            "name": "HMP Ashfield"
+          },
+          "defendant": {
+            "address": {
+              "address1": "12 King Street",
+              "address2": "King Street",
+              "address3": "Covent Garden",
+              "postCode": "NW1 5BR"
+            },
+            "dateOfBirth": "1993-08-11",
+            "firstName": "Rita",
+            "gender": "MALE",
+            "id": "86fc543b-4090-43f3-bd6d-8c1522844c99",
+            "lastName": "Wyman",
+            "masterDefendantId": "86fc543b-4090-43f3-bd6d-8c1522844c99",
+            "nationality": "British",
+            "postHearingCustodyStatus": "A",
+            "results": [
+              {
+                "resultDescription": "COLLO - Collection order",
+                "resultTexts": [
+                  {
+                    "label": "Collection order type",
+                    "value": "Make payments as ordered"
+                  }
+                ]
+              },
+              {
+                "resultDescription": "PDATE - Pay by date",
+                "resultTexts": [
+                  {
+                    "label": "Date to pay in full by",
+                    "value": "19/08/2026"
+                  }
+                ]
+              }
+            ],
+            "title": "Mr"
+          },
+          "hearing": {
+            "courtDetails": {
+              "court": {
+                "courtHouseCode": "B01LY00",
+                "courtHouseName": "Lavender Hill Magistrates' Court"
+              },
+              "courtAddress": {
+                "address1": "176A Lavender Hill",
+                "address2": "London",
+                "address3": "",
+                "address4": "",
+                "address5": "",
+                "postCode": "SW11 1JU"
+              },
+              "ljaName": "South West London Magistrates' Court"
+            },
+            "defendantAppearanceDetails": "In person",
+            "hearingDate": "2026-08-12",
+            "hearingType": "Appeal",
+            "id": "c95ea2d2-0845-40d9-adbe-71ac88af4962",
+            "jurisdiction": "MAGISTRATES"
+          },
+          "sharedTime": "2026-08-12T08:44:03.431Z",
+          "offences": [
+            {
+              "code": "TH68001",
+              "listingNumber": 2,
+              "offenceLegislation": "Contrary to section 1(1) and 7 of the Theft Act 1968.",
+              "pleaDate": "2026-08-11",
+              "pleaValue": "NOT_GUILTY",
+              "results": [
+                {
+                  "resultDescription": "IMP - Imprisonment\nCommitted to prison for 7 Months. Total custodial period: 7 Months.",
+                  "resultTexts": [
+                    {
+                      "label": "Total custodial period",
+                      "value": "7 Months"
+                    },
+                    {
+                      "label": "Prison organisation name",
+                      "value": "HMP/YOI High Down"
+                    },
+                    {
+                      "label": "Prison email address 1",
+                      "value": "OMU.Highdown@example-prison.gov.uk"
+                    }
+                  ]
+                }
+              ],
+              "startDate": "2026-06-12",
+              "title": "Theft from the person of another",
+              "verdict": "Autrefois convict",
+              "wording": "Theft from the person of another"
+            }
+          ],
+          "prosecutionCase": {
+            "caseMarkers": [
+              {
+                "description": "Domestic Violence"
+              }
+            ],
+            "caseURN": "OG231065167",
+            "documentSequence": 1,
+            "prosecutor": "City of London Police",
+            "results": [
+              {
+                "resultDescription": "FCOST - Costs",
+                "resultTexts": [
+                  {
+                    "label": "Amount of costs",
+                    "value": "£567.00"
+                  },
+                  {
+                    "label": "Major creditor organisation name",
+                    "value": "City of London Police"
+                  },
+                  {
+                    "label": "Major creditor address line 1",
+                    "value": "Bishopsgate police station"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "operationId": "getPcrHearingResults",
+      "method": "GET",
+      "path": "/cases/TIN-ACTIVE-01/hearings/9316e6f1-6824-443d-b6c2-8982f42549a3/defendants/77807b6c-4d05-45ca-9fb7-cd4c1d1d7842",
+      "scenarioId": "court-application-and-next-hearing",
+      "status": 200,
+      "summary": "Court application with a linked next hearing.",
+      "body": [
+        {
+          "courtApplications": [
+            {
+              "offences": [],
+              "reference": "JS238681716",
+              "results": [
+                {
+                  "resultDescription": "G - Granted",
+                  "resultTexts": []
+                }
+              ],
+              "type": "Application within criminal proceedings"
+            }
+          ],
+          "custodyLocation": {
+            "custodyType": "Prison",
+            "name": "HMP Ashfield"
+          },
+          "defendant": {
+            "address": {
+              "address1": "63 North Street",
+              "address2": "North Street",
+              "address3": "Guildford",
+              "postCode": "NW1 5BR"
+            },
+            "dateOfBirth": "1998-07-31",
+            "firstName": "Geraldo",
+            "gender": "MALE",
+            "id": "77807b6c-4d05-45ca-9fb7-cd4c1d1d7842",
+            "lastName": "Turner",
+            "masterDefendantId": "77807b6c-4d05-45ca-9fb7-cd4c1d1d7842",
+            "nationality": "Unknown",
+            "postHearingCustodyStatus": "Not Applicable",
+            "results": [],
+            "title": "Mr"
+          },
+          "hearing": {
+            "courtDetails": {
+              "court": {
+                "courtHouseCode": "B52CM00",
+                "courtHouseName": "Bristol Magistrates' Court"
+              },
+              "courtAddress": {
+                "address1": "Marlborough St",
+                "address2": "Bristol",
+                "address3": "",
+                "address4": "",
+                "address5": "",
+                "postCode": "BS1 3NU"
+              },
+              "ljaName": "Avon & Somerset Magistrates' Court"
+            },
+            "defendantAppearanceDetails": "In person",
+            "hearingDate": "2026-07-31",
+            "hearingType": "Application",
+            "id": "9316e6f1-6824-443d-b6c2-8982f42549a3",
+            "jurisdiction": "MAGISTRATES"
+          },
+          "sharedTime": "2026-07-31T08:33:21.608Z",
+          "offences": [
+            {
+              "code": "TH68013A",
+              "listingNumber": 2,
+              "offenceLegislation": "Contrary to section 1(1)    of the Criminal Attempts Act 1981.",
+              "results": [
+                {
+                  "nextHearing": {
+                    "court": {
+                      "courtHouseCode": "B01LY00",
+                      "courtHouseId": "f8254db1-1683-483e-afb3-b87fde5a0a26",
+                      "courtHouseName": "Lavender Hill Magistrates' Court"
+                    },
+                    "dateTime": "2026-08-03T09:00:00Z"
+                  },
+                  "resultDescription": "RI - Remanded in custody",
+                  "resultTexts": [
+                    {
+                      "label": "Next hearing in magistrates' court",
+                      "value": "Date of hearing:03/08/2026\nTime of hearing:10:00\nCourthouse organisation name:Lavender Hill Magistrates' Court\nCourthouse address line 1:176A Lavender Hill\nCourthouse address line 2:London\nCourthouse post code:SW11 1JU\nCourtroom:Courtroom 01\nHearing type:Plea\nEstimated duration:20 MINUTES\nBooking reference:6b8aafdc-aa57-4158-bbd8-6f1ea525ba01"
+                    },
+                    {
+                      "label": "Prison organisation name",
+                      "value": "HMP/YOI Eastwood Park"
+                    },
+                    {
+                      "label": "Prison email address 1",
+                      "value": "OMU.EastwoodPark@example-prison.gov.uk"
+                    }
+                  ]
+                }
+              ],
+              "startDate": "2026-05-02",
+              "title": "Attempt theft of motor vehicle",
+              "wording": "Attempt theft to vehicle"
+            }
+          ],
+          "prosecutionCase": {
+            "caseMarkers": [],
+            "caseURN": "JS238681716",
+            "prosecutor": "Derbyshire Police",
+            "results": []
+          }
+        }
+      ]
+    },
+    {
+      "operationId": "getPcrHearingResults",
+      "method": "GET",
+      "path": "/cases/TIN-ACTIVE-01/hearings/f15a49db-812e-43d2-bfc5-7f3c7ee9ede1/defendants/0f8306f4-b997-4d4c-81d6-999a646a7031",
+      "scenarioId": "multiple-offences-per-defendant",
+      "status": 200,
+      "summary": "One defendant with two offences at the same hearing.",
+      "body": [
+        {
+          "courtApplications": [],
+          "defendant": {
+            "address": {
+              "address1": "18 George Square",
+              "address2": "George Square",
+              "address3": "Glasgow",
+              "postCode": "G2 1QU"
+            },
+            "dateOfBirth": "1969-07-30",
+            "firstName": "MechTommie",
+            "gender": "MALE",
+            "id": "0f8306f4-b997-4d4c-81d6-999a646a7031",
+            "lastName": "MachLarkin",
+            "masterDefendantId": "0f8306f4-b997-4d4c-81d6-999a646a7031",
+            "postHearingCustodyStatus": "Not Applicable",
+            "results": [],
+            "title": "Mr"
+          },
+          "hearing": {
+            "courtDetails": {
+              "court": {
+                "courtHouseCode": "B52CM00",
+                "courtHouseName": "Bristol Magistrates' Court"
+              },
+              "courtAddress": {
+                "address1": "Marlborough St",
+                "address2": "Bristol",
+                "address3": "",
+                "address4": "",
+                "address5": "",
+                "postCode": "BS1 3NU"
+              },
+              "ljaName": "Avon & Somerset Magistrates' Court"
+            },
+            "defendantAppearanceDetails": "In person",
+            "hearingDate": "2026-07-31",
+            "hearingType": "First hearing",
+            "id": "f15a49db-812e-43d2-bfc5-7f3c7ee9ede1",
+            "jurisdiction": "MAGISTRATES"
+          },
+          "sharedTime": "2026-07-30T13:45:43.563Z",
+          "offences": [
+            {
+              "code": "TH68013A",
+              "convictionDate": "2026-07-31",
+              "listingNumber": 1,
+              "offenceLegislation": "Contrary to section 1(1)    of the Criminal Attempts Act 1981.",
+              "pleaDate": "2026-07-31",
+              "pleaValue": "GUILTY",
+              "results": [
+                {
+                  "nextHearing": {
+                    "court": {
+                      "courtHouseCode": "B01LY00",
+                      "courtHouseId": "f8254db1-1683-483e-afb3-b87fde5a0a26",
+                      "courtHouseName": "Lavender Hill Magistrates' Court"
+                    },
+                    "dateTime": "2026-07-31T09:00:00Z"
+                  },
+                  "resultDescription": "RI - Remanded in custody",
+                  "resultTexts": [
+                    {
+                      "label": "Next hearing in magistrates' court",
+                      "value": "Date of hearing:31/07/2026\nTime of hearing:10:00\nCourthouse organisation name:Lavender Hill Magistrates' Court\nCourthouse address line 1:176A Lavender Hill\nCourthouse address line 2:London\nCourthouse post code:SW11 1JU\nCourtroom:Courtroom 01\nHearing type:Appeal\nEstimated duration:30 MINUTES\nBooking reference:277bb4af-0109-420b-a640-3249b0fbe0ff"
+                    },
+                    {
+                      "label": "Prison organisation name",
+                      "value": "HMP Ashfield"
+                    },
+                    {
+                      "label": "Prison email address 1",
+                      "value": "yoiashfield.premiercustody@example-custody.gov.uk"
+                    }
+                  ]
+                }
+              ],
+              "startDate": "2026-05-01",
+              "title": "Attempt theft of motor vehicle",
+              "wording": "Attempt theft to vehicle"
+            },
+            {
+              "allocationDecision": "Summary-only offence",
+              "code": "CA03012",
+              "convictionDate": "2026-07-31",
+              "listingNumber": 1,
+              "offenceLegislation": "Contrary to section 363(3)(b) and (4) of the Communications Act 2003.",
+              "pleaDate": "2026-07-31",
+              "pleaValue": "GUILTY",
+              "results": [
+                {
+                  "nextHearing": {
+                    "court": {
+                      "courtHouseCode": "B01LY00",
+                      "courtHouseId": "f8254db1-1683-483e-afb3-b87fde5a0a26",
+                      "courtHouseName": "Lavender Hill Magistrates' Court"
+                    },
+                    "dateTime": "2026-07-31T09:00:00Z"
+                  },
+                  "resultDescription": "RI - Remanded in custody",
+                  "resultTexts": [
+                    {
+                      "label": "Next hearing in magistrates' court",
+                      "value": "Date of hearing:31/07/2026\nTime of hearing:10:00\nCourthouse organisation name:Lavender Hill Magistrates' Court\nCourthouse address line 1:176A Lavender Hill\nCourthouse address line 2:London\nCourthouse post code:SW11 1JU\nCourtroom:Courtroom 01\nHearing type:Appeal\nEstimated duration:30 MINUTES\nBooking reference:6e0ae098-72a9-4866-97e6-992d3126a4ad"
+                    },
+                    {
+                      "label": "Prison organisation name",
+                      "value": "HMP Ashfield"
+                    },
+                    {
+                      "label": "Prison email address 1",
+                      "value": "yoiashfield.premiercustody@example-custody.gov.uk"
+                    }
+                  ]
+                }
+              ],
+              "startDate": "2026-05-01",
+              "title": "Possess / control TV set with intent another use install without a licence",
+              "wording": "Theft of pedal cycle"
+            }
+          ],
+          "prosecutionCase": {
+            "caseMarkers": [],
+            "caseURN": "AS231157673",
+            "prosecutor": "City of London Police",
+            "results": []
+          }
+        }
+      ]
+    },
+    {
+      "operationId": "getPcrHearingResults",
+      "method": "GET",
+      "path": "/cases/TIN-ACTIVE-01/hearings/24b88ffb-4290-4560-9518-d6084c125c54/defendants/beea4cae-7107-46d0-b994-979d02063411",
+      "scenarioId": "domestic-violence-marker-with-remand",
+      "status": 200,
+      "summary": "Domestic-violence marker with a remand result and video-link appearance.",
+      "body": [
+        {
+          "courtApplications": [],
+          "defendant": {
+            "address": {
+              "address1": "99 Riverside Drive",
+              "address2": "Riverside Drive",
+              "address3": "Chester-le-Street",
+              "postCode": "NW1 5BR"
+            },
+            "dateOfBirth": "1975-08-11",
+            "firstName": "Cristal",
+            "gender": "MALE",
+            "id": "beea4cae-7107-46d0-b994-979d02063411",
+            "lastName": "Kutch",
+            "masterDefendantId": "beea4cae-7107-46d0-b994-979d02063411",
+            "nationality": "British",
+            "postHearingCustodyStatus": "Not Applicable",
+            "results": [],
+            "title": "Mr"
+          },
+          "hearing": {
+            "courtDetails": {
+              "court": {
+                "courtHouseCode": "B01DU00",
+                "courtHouseName": "City of London Magistrates' Court"
+              },
+              "courtAddress": {
+                "address1": "1 Queen Victoria Street",
+                "address2": "London",
+                "address3": "",
+                "address4": "",
+                "address5": "",
+                "postCode": "EC4N 4XY"
+              },
+              "ljaName": "Central London Magistrates' Court"
+            },
+            "defendantAppearanceDetails": "By video link",
+            "hearingDate": "2026-08-11",
+            "hearingType": "First hearing",
+            "id": "24b88ffb-4290-4560-9518-d6084c125c54",
+            "jurisdiction": "MAGISTRATES"
+          },
+          "sharedTime": "2026-08-11T13:57:14.435Z",
+          "offences": [
+            {
+              "code": "TH68013A",
+              "convictionDate": "2026-08-11",
+              "indicatedPleaValue": "NO_INDICATION",
+              "listingNumber": 1,
+              "offenceLegislation": "Contrary to section 1(1)    of the Criminal Attempts Act 1981.",
+              "pleaDate": "2026-08-11",
+              "pleaValue": "NOT_GUILTY",
+              "results": [
+                {
+                  "nextHearing": {
+                    "court": {
+                      "courtHouseCode": "B01DU00",
+                      "courtHouseId": "c133d0de-c989-48b9-bd20-0431943e347e",
+                      "courtHouseName": "City of London Magistrates' Court"
+                    },
+                    "dateTime": "2026-08-11T09:00:00Z"
+                  },
+                  "resultDescription": "RMR - Remanded for medical report",
+                  "resultTexts": [
+                    {
+                      "label": "Remanded for medical reports under Section",
+                      "value": "Act 1983"
+                    },
+                    {
+                      "label": "Type of medical report required",
+                      "value": "Approved Clinician"
+                    },
+                    {
+                      "label": "Reason for report",
+                      "value": "Use in Legal Proceedings"
+                    }
+                  ]
+                }
+              ],
+              "startDate": "2026-06-12",
+              "title": "Attempt theft of motor vehicle",
+              "verdict": "Found guilty",
+              "wording": "Attempt theft to vehicle"
+            }
+          ],
+          "prosecutionCase": {
+            "caseMarkers": [
+              {
+                "description": "Domestic Violence"
+              }
+            ],
+            "caseURN": "TM370142723",
+            "prosecutor": "City of London Police",
+            "results": [
+              {
+                "resultDescription": "Defendant's details changed",
+                "resultTexts": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "operationId": "getPcrHearingResults",
+      "method": "GET",
+      "path": "/cases/TIN-ACTIVE-01/hearings/cd274eae-19f3-4a4a-b615-ad85dace6331/defendants/81570703-2942-4ae0-af35-14559883a888",
+      "scenarioId": "court-application-with-linked-offence",
+      "status": 200,
+      "summary": "Community order breach application with its own linked offence and result.",
+      "body": [
+        {
+          "courtApplications": [
+            {
+              "offences": [
+                {
+                  "allocationDecision": "Indictable-only offence",
+                  "code": "CJ03522",
+                  "convictionDate": "2026-08-11",
+                  "listingNumber": 1,
+                  "offenceLegislation": "Contrary to section 8(1) of the Theft Act 1968.",
+                  "pleaDate": "2026-08-11",
+                  "pleaValue": "GUILTY",
+                  "results": [
+                    {
+                      "resultDescription": "IMP - Imprisonment\nCommitted to prison for 15 Days. Reason: the offence(s) are so serious that only a custodial sentence can be justified because of an unprovoked attack of a serious nature. Bail remand days to count (Tagged Days): 0.",
+                      "resultTexts": [
+                        {
+                          "label": "Imprisonment Period",
+                          "value": "15 Days"
+                        },
+                        {
+                          "label": "Imprisonment reasons",
+                          "value": "the offence(s) are so serious that only a custodial sentence can be justified"
+                        },
+                        {
+                          "label": "Reason for custody",
+                          "value": "because of an unprovoked attack of a serious nature"
+                        },
+                        {
+                          "label": "Bail remand days to count (tagged days)",
+                          "value": "0"
+                        },
+                        {
+                          "label": "This offence is aggravated by the foreign power condition being met in relation to it as defined by section 31 of the National Security Act 2023",
+                          "value": "false"
+                        }
+                      ]
+                    }
+                  ],
+                  "startDate": "2026-06-12",
+                  "title": "Robbery",
+                  "wording": "Original CaseURN: YX123927526, Re-sentenced Original code : TH68023, Original details: Robbery"
+                }
+              ],
+              "reference": "OD123921416",
+              "results": [
+                {
+                  "resultDescription": "OREV - Order revoked",
+                  "resultTexts": [
+                    {
+                      "label": "Date original order made",
+                      "value": "10/08/2026"
+                    },
+                    {
+                      "label": "Order revoked",
+                      "value": "community order"
+                    },
+                    {
+                      "label": "Court that made the original order",
+                      "value": "Bexley Magistrates' Court"
+                    }
+                  ]
+                }
+              ],
+              "type": "Conviction of an offence while a community order is in force"
+            }
+          ],
+          "defendant": {
+            "address": {
+              "address1": "90 Mill Lane",
+              "address2": "Mill Lane",
+              "address3": "Cardiff",
+              "postCode": "NW1 5BR"
+            },
+            "dateOfBirth": "1971-08-11",
+            "firstName": "Marya",
+            "gender": "MALE",
+            "id": "81570703-2942-4ae0-af35-14559883a888",
+            "lastName": "Klocko",
+            "masterDefendantId": "f4b5e73e-e7f7-421a-9b9f-88003d5355c3",
+            "postHearingCustodyStatus": "Not Applicable",
+            "results": [],
+            "title": "Mr"
+          },
+          "hearing": {
+            "courtDetails": {
+              "court": {
+                "courtHouseCode": "B01BH00",
+                "courtHouseName": "Bexley Magistrates' Court"
+              },
+              "courtAddress": {
+                "address1": "Norwich Place",
+                "address2": "Bexleyheath",
+                "address3": "Kent",
+                "address4": "",
+                "address5": "",
+                "postCode": "DA6 7ND"
+              },
+              "ljaName": "South East London Magistrates' Court"
+            },
+            "defendantAppearanceDetails": "In person",
+            "hearingDate": "2026-08-11",
+            "hearingType": "First hearing",
+            "id": "cd274eae-19f3-4a4a-b615-ad85dace6331",
+            "jurisdiction": "MAGISTRATES"
+          },
+          "sharedTime": "2026-08-11T10:57:08.180Z",
+          "offences": [
+            {
+              "allocationDecision": "Indictable-only offence",
+              "code": "TH68023",
+              "convictionDate": "2026-08-11",
+              "listingNumber": 1,
+              "offenceLegislation": "Contrary to section 8(1) of the Theft Act 1968.",
+              "pleaDate": "2026-08-11",
+              "pleaValue": "GUILTY",
+              "results": [
+                {
+                  "resultDescription": "IMP - Imprisonment\nCommitted to prison for 15 Days. Reason: the offence(s) are so serious that only a custodial sentence can be justified because of an unprovoked attack of a serious nature. Total custodial period is life.",
+                  "resultTexts": [
+                    {
+                      "label": "Total custodial period is life",
+                      "value": "true"
+                    },
+                    {
+                      "label": "Prison organisation name",
+                      "value": "HMP/YOI Low Newton"
+                    },
+                    {
+                      "label": "Prison email address 1",
+                      "value": "OMU.LowNewton@example-prison.gov.uk"
+                    }
+                  ]
+                }
+              ],
+              "startDate": "2026-06-12",
+              "title": "Robbery",
+              "wording": "Robbery"
+            }
+          ],
+          "prosecutionCase": {
+            "caseMarkers": [],
+            "caseURN": "OD123921416",
+            "prosecutor": "City of London Police",
+            "results": []
+          }
+        }
+      ]
+    },
+    {
+      "operationId": "getPcrHearingResults",
+      "method": "GET",
+      "path": "/cases/TIN-ACTIVE-01/hearings/3af5c9d2-7b41-4e28-9c60-1f8a4b2e7d15/defendants/5e91c2a4-3d67-48b0-9c15-7a2f6b8d4c93",
+      "scenarioId": "court-application-defendant-type",
+      "status": 200,
+      "summary": "Application to reopen a case, brought by the defendant as Applicant.",
+      "body": [
+        {
+          "courtApplications": [
+            {
+              "defendantType": "Applicant",
+              "offences": [],
+              "reference": "RA780611523",
+              "results": [
+                {
+                  "resultDescription": "G - Granted",
+                  "resultTexts": [
+                    {
+                      "label": "Application outcome",
+                      "value": "Case reopened"
+                    }
+                  ]
+                }
+              ],
+              "type": "Application to reopen case"
+            }
+          ],
+          "custodyLocation": {
+            "custodyType": "Prison",
+            "name": "HMP Bure"
+          },
+          "defendant": {
+            "address": {
+              "address1": "8 Orchard Close",
+              "address2": "Orchard Close",
+              "address3": "Norwich",
+              "postCode": "NW1 5BR"
+            },
+            "dateOfBirth": "1988-04-22",
+            "firstName": "Farrah",
+            "gender": "FEMALE",
+            "id": "5e91c2a4-3d67-48b0-9c15-7a2f6b8d4c93",
+            "lastName": "Considine",
+            "masterDefendantId": "5e91c2a4-3d67-48b0-9c15-7a2f6b8d4c93",
+            "nationality": "British",
+            "postHearingCustodyStatus": "A",
+            "results": [],
+            "title": "Ms"
+          },
+          "hearing": {
+            "courtDetails": {
+              "court": {
+                "courtHouseCode": "B01LY00",
+                "courtHouseName": "Lavender Hill Magistrates' Court"
+              },
+              "courtAddress": {
+                "address1": "176A Lavender Hill",
+                "address2": "London",
+                "address3": "",
+                "address4": "",
+                "address5": "",
+                "postCode": "SW11 1JU"
+              },
+              "ljaName": "South West London Magistrates' Court"
+            },
+            "defendantAppearanceDetails": "In person",
+            "hearingDate": "2026-08-20",
+            "hearingType": "Application",
+            "id": "3af5c9d2-7b41-4e28-9c60-1f8a4b2e7d15",
+            "jurisdiction": "MAGISTRATES"
+          },
+          "sharedTime": "2026-08-20T09:12:47.221Z",
+          "offences": [],
+          "prosecutionCase": {
+            "caseMarkers": [],
+            "caseURN": "RA780611523",
+            "prosecutor": "Nottinghamshire Police",
+            "results": []
+          }
+        }
+      ]
+    },
+    {
+      "operationId": "getPcrHearingResults",
+      "method": "GET",
+      "path": "/cases/TIN-ACTIVE-01/hearings/ef32c32c-84fe-42cd-824a-279bd35742b0/defendants/6df20c09-ed31-46c9-9b31-0c8d25792f88",
+      "scenarioId": "court-application-related-cases",
+      "status": 200,
+      "summary": "Appeal application linking two prosecution cases.",
+      "body": [
+        {
+          "courtApplications": [
+            {
+              "defendantType": "Appellant",
+              "offences": [],
+              "reference": "IE137532124,XI137534386",
+              "results": [
+                {
+                  "resultDescription": "G - Granted",
+                  "resultTexts": [
+                    {
+                      "label": "Application outcome",
+                      "value": "Appeal allowed"
+                    }
+                  ]
+                }
+              ],
+              "type": "Appeal against conviction"
+            }
+          ],
+          "custodyLocation": null,
+          "defendant": {
+            "address": {
+              "address1": "40 Kings Road",
+              "address2": "Kings Road",
+              "address3": "Reading",
+              "postCode": "NW1 5BR"
+            },
+            "dateOfBirth": "1985-02-14",
+            "firstName": "Priya",
+            "gender": "FEMALE",
+            "id": "6df20c09-ed31-46c9-9b31-0c8d25792f88",
+            "lastName": "Chang",
+            "masterDefendantId": "6df20c09-ed31-46c9-9b31-0c8d25792f88",
+            "nationality": "British",
+            "postHearingCustodyStatus": "A",
+            "results": [],
+            "title": "Mrs"
+          },
+          "hearing": {
+            "courtDetails": {
+              "court": {
+                "courtHouseCode": "B01LY00",
+                "courtHouseName": "Lavender Hill Magistrates' Court"
+              },
+              "courtAddress": {
+                "address1": "176A Lavender Hill",
+                "address2": "London",
+                "address3": "",
+                "address4": "",
+                "address5": "",
+                "postCode": "SW11 1JU"
+              },
+              "ljaName": "South West London Magistrates' Court"
+            },
+            "defendantAppearanceDetails": "In person",
+            "hearingDate": "2026-08-14",
+            "hearingType": "Appeal",
+            "id": "ef32c32c-84fe-42cd-824a-279bd35742b0",
+            "jurisdiction": "MAGISTRATES"
+          },
+          "sharedTime": "2026-08-14T10:17:11.777Z",
+          "offences": [],
+          "prosecutionCase": {
+            "caseMarkers": [],
+            "caseURN": "IE137532124",
+            "relatedCases": [
+              {
+                "caseURN": "IE137532124"
+              },
+              {
+                "caseURN": "XI137534386"
+              }
+            ],
+            "prosecutor": "City of London Police",
+            "results": []
+          }
+        }
+      ]
+    },
+    {
+      "operationId": "getPcrHearingResults",
+      "method": "GET",
+      "path": "/cases/TIN-NOTFOUND-01/hearings/f1d2c3b4-a5e6-4f7a-8b9c-0d1e2f3a4b5c/defendants/7a6b5c4d-3e2f-4109-8a7b-6c5d4e3f2a1b",
+      "scenarioId": "not-found",
+      "status": 404,
+      "summary": "No case, hearing or defendant with these identifiers.",
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "No case, hearing, or defendant found for the supplied identifiers",
+        "timestamp": "2026-07-15T11:33:22.794Z",
+        "traceId": "e5c4d6f708192a3b"
+      }
+    },
+    {
+      "operationId": "getPcrHearingResults",
+      "method": "GET",
+      "path": "/cases/TIN-ACTIVE-01/hearings/not-a-uuid/defendants/7a6b5c4d-3e2f-4109-8a7b-6c5d4e3f2a1b",
+      "scenarioId": "bad-request",
+      "status": 400,
+      "summary": "hearingId that is not a UUID, rejected by the API.",
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "The supplied hearingId is not a valid UUID",
+        "details": {
+          "parameter": "hearingId"
+        },
+        "timestamp": "2026-07-15T11:33:22.794Z",
+        "traceId": "b2f1c3d4e5f60718"
+      }
+    }
+  ]
+}
