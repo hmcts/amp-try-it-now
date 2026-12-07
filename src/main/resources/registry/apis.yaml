@@ -57,3 +57,14 @@ apis:
       - id: getDefendantsByCase
         method: GET
         path: /defendants/cases/{caseURN}
+
+  - shortCode: pcr
+    title: Crime Results Prison Court Register
+    catalogueName: api-cp-crime-results-pcr
+    productId: cp-crime-results-pcr
+    role: app.read
+    audienceEnv: AUTH_AUDIENCE_PCR
+    operations:
+      - id: getPcrHearingResults
+        method: GET
+        path: /cases/{caseURN}/hearings/{hearingId}/defendants/{defendantId}
