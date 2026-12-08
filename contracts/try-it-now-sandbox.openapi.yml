@@ -39,6 +39,9 @@ servers:
   - url: /
     description: This sandbox
 
+security:
+  - bearerAuth: [ ]
+
 tags:
   - name: discovery
     description: What this API serves, and how to call it
@@ -59,6 +62,7 @@ paths:
 
         Unauthenticated by design.
       operationId: getScenarios
+      security: [ ]
       tags: [discovery]
       responses:
         '200':
@@ -75,6 +79,12 @@ paths:
                 $ref: '#/components/schemas/SandboxError'
 
 components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
   # Every schema here is prefixed `Sandbox`.
   #
   # This document is merged with the demonstrated API's own contract before import, and a merge
