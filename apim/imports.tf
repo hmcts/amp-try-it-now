@@ -58,6 +58,13 @@ locals {
       "sps-api-mgmt-sbox" = "/subscriptions/bd2864ed-4f3e-45ed-9c6a-8d179674bab1/resourceGroups/rg-sps-platform-sbox/providers/Microsoft.ApiManagement/service/sps-api-mgmt-sbox/products/try-it-now-cp-crime-results-pcr/groups/administrators"
       "sps-api-mgmt-demo" = "/subscriptions/058bf954-ac1f-462b-bca4-42a30314bd74/resourceGroups/rg-sps-platform-demo/providers/Microsoft.ApiManagement/service/sps-api-mgmt-demo/products/try-it-now-cp-crime-results-pcr/groups/administrators"
     }
+
+    # prod is added after hrds is in apim/prod.tfvars and its first apply has run.
+    "hrds" = {
+      "sps-api-mgmt-aat"  = "/subscriptions/70bea6e3-384f-4cf4-b551-743a78d716cd/resourceGroups/rg-sps-platform-aat/providers/Microsoft.ApiManagement/service/sps-api-mgmt-aat/products/try-it-now-cp-crime-hearing-results/groups/administrators"
+      "sps-api-mgmt-sbox" = "/subscriptions/bd2864ed-4f3e-45ed-9c6a-8d179674bab1/resourceGroups/rg-sps-platform-sbox/providers/Microsoft.ApiManagement/service/sps-api-mgmt-sbox/products/try-it-now-cp-crime-hearing-results/groups/administrators"
+      "sps-api-mgmt-demo" = "/subscriptions/058bf954-ac1f-462b-bca4-42a30314bd74/resourceGroups/rg-sps-platform-demo/providers/Microsoft.ApiManagement/service/sps-api-mgmt-demo/products/try-it-now-cp-crime-hearing-results/groups/administrators"
+    }
   }
 
   administrators_to_import = toset([
