@@ -68,6 +68,9 @@ jobs:
           working-directory: apim
           recursive: true
 
+      - name: Policy order check
+        run: python3 apim/check_policy_base_first.py
+
   discover-environments:
     name: Discover tfvars environments
     needs: precheck
