@@ -2,7 +2,7 @@
 #
 # Source: hmcts/api-cp-crime-results-pcr
 #         src/main/resources/openapi/openapi-spec.yml
-# Pinned:  v1.1.28
+# Pinned:  v1.1.29
 #
 #   gh api '/repos/hmcts/api-cp-crime-results-pcr/contents/src/main/resources/openapi/openapi-spec.yml?ref=<tag>' \
 #     --jq '.content' | base64 -d > contracts/pcr-hearing-results.openapi.yml
@@ -693,6 +693,10 @@ paths:
                         results: []
         '400':
           $ref: "#/components/responses/BadRequest"
+        '401':
+          $ref: "#/components/responses/Unauthorized"
+        '403':
+          $ref: "#/components/responses/Forbidden"
         '404':
           $ref: "#/components/responses/NotFound"
         '500':
@@ -753,6 +757,28 @@ components:
               parameter: "hearingId"
             timestamp: "2026-07-15T11:33:22.794Z"
             traceId: "b2f1c3d4e5f60718"
+    Unauthorized:
+      description: Missing or invalid bearer token or subscription key
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          example:
+            error: "UNAUTHORIZED"
+            message: "Missing or invalid credentials"
+            timestamp: "2026-07-15T11:33:22.794Z"
+            traceId: "c3a2b4d5e6f70819"
+    Forbidden:
+      description: The caller is authenticated but not permitted to read these results
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          example:
+            error: "FORBIDDEN"
+            message: "The caller is not permitted to access this resource"
+            timestamp: "2026-07-15T11:33:22.794Z"
+            traceId: "d4b3c5e6f708192a"
     NotFound:
       description: The case, hearing, or defendant does not exist
       content:
