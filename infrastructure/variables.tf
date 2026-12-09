@@ -60,6 +60,11 @@ variable "create_managed_identity" {
   default = true
 }
 
+variable "grant_identity_vault_access" {
+  description = "Give the amp identity read access to this vault. Set false only for the first apply in a new environment: the identity is created in that apply, so its id is unknown at plan."
+  default     = true
+}
+
 variable "log_analytics_daily_quota_gb" {
   default = 1
 }
