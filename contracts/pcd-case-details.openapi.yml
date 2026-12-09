@@ -2,7 +2,7 @@
 #
 # Source: hmcts/api-cp-crime-prosecution-case-details
 #         src/main/resources/openapi/openapi-spec.yml
-# Pinned:  v1.0.2
+# Pinned:  v1.0.3
 #
 #   gh api '/repos/hmcts/api-cp-crime-prosecution-case-details/contents/src/main/resources/openapi/openapi-spec.yml?ref=<tag>' \
 #     --jq '.content' | base64 -d > contracts/pcd-case-details.openapi.yml
@@ -71,8 +71,30 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+        '401':
+          description: Missing or invalid bearer token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        '403':
+          description: Not authorised to read this case
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
         '404':
           description: Case Not Found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
 
 components:
   securitySchemes:
