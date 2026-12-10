@@ -7,11 +7,11 @@ locals {
   contracts = {
     slc = {
       repo = "api-cp-crime-schedulingandlisting-courtschedule"
-      tag  = "v1.1.9"
+      tag  = "v1.1.10"
     }
     rcc = {
       repo = "api-cp-refdata-courthearing-courthouses"
-      tag  = "v1.1.3"
+      tag  = "v1.1.4"
     }
     pcd = {
       repo = "api-cp-crime-prosecution-case-details"
