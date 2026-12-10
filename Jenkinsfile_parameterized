@@ -14,7 +14,7 @@
 // Sandbox is the only choice offered. Demo is the last environment for Try It Now and there is no
 // production deployment, so the list does not grow past what cnp-flux-config actually deploys.
 
-@Library('Infrastructure@2.16.0') _
+@Library('Infrastructure@2.18.0') _
 
 properties([
     parameters([
