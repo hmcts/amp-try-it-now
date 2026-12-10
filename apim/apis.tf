@@ -27,6 +27,58 @@ locals {
     )
   }
 
+  # The registry and the fixtures the engine itself answers /scenarios from.
+  #
+  # The discovery contract is one file shared by every API, so any example written into it is
+  # published on all of them. Taking the values from the engine's own sources instead means the
+  # example a consumer reads and the response they get back cannot disagree.
+  registry = {
+    for api in yamldecode(file("${path.module}/../src/main/resources/registry/apis.yaml")).apis :
+    api.shortCode => api
+  }
+
+  first_scenarios = {
+    for api_key, api in var.apis :
+    api_key => jsondecode(file("${path.module}/../src/main/resources/fixtures/${api_key}.json")).scenarios[0]
+  }
+
+  # Which property of which discovery schema carries this API's example.
+  discovery_examples = {
+    for api_key, api in var.apis :
+    api_key => {
+      SandboxCatalogue = {
+        api   = api_key
+        title = local.registry[api_key].title
+      }
+      SandboxScenario = {
+        request   = "${local.first_scenarios[api_key].method} /${api_key}${local.first_scenarios[api_key].path}"
+        operation = local.first_scenarios[api_key].operationId
+      }
+    }
+  }
+
+  discovery_schemas = {
+    for api_key, api in var.apis :
+    api_key => merge(
+      local.api_specs[api_key].components.schemas,
+      {
+        for schema_name, examples in local.discovery_examples[api_key] :
+        schema_name => merge(local.api_specs[api_key].components.schemas[schema_name], {
+          properties = merge(
+            local.api_specs[api_key].components.schemas[schema_name].properties,
+            {
+              for property, example in examples :
+              property => merge(
+                local.api_specs[api_key].components.schemas[schema_name].properties[property],
+                { example = example }
+              )
+            }
+          )
+        })
+      }
+    )
+  }
+
   # Schemas from both specs.
   #
   # merge() resolves a collision by letting the second win, silently - it would publish a schema
@@ -37,7 +89,7 @@ locals {
   combined_schemas = {
     for api_key, api in var.apis :
     api_key => merge(
-      try(local.api_specs[api_key].components.schemas, {}),
+      local.discovery_schemas[api_key],
       try(local.merge_specs[api_key].components.schemas, {})
     )
   }
