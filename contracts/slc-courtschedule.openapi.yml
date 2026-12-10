@@ -18,6 +18,10 @@
 #
 # No verify task guards this copy; see README.md for why this engine holds no api-cp jar.
 #
+# The security declaration (global bearer security and securitySchemes.bearerAuth) is applied
+# from v1.1.9 (hmcts/api-cp-crime-schedulingandlisting-courtschedule#239). Nothing else in this
+# copy changed.
+#
 openapi: 3.0.0
 servers:
   - description: Scheduling and Listing Court Schedule API
@@ -42,6 +46,9 @@ info:
   license:
     name: MIT
     url: 'https://opensource.org/licenses/MIT'
+security:
+  - bearerAuth: [ ]
+
 tags:
   - name: Court Schedule
     description: Court Schedule API
@@ -104,6 +111,12 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
 components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
   schemas:
     CourtSchedule:
       type: object
