@@ -69,7 +69,6 @@ apis = {
   slc = {
     openapi_spec_path     = "../contracts/try-it-now-sandbox.openapi.yml"
     expose_paths          = ["/scenarios"]
-    merge_spec_path       = "../contracts/slc-courtschedule.openapi.yml"
     display_name          = "Try It Now — Crime Scheduling and Listing Court Schedule"
     path                  = "amp/try/slc"
     service_url           = "https://amp-try-it-now.demo.platform.hmcts.net/slc"
@@ -82,7 +81,6 @@ apis = {
   rcc = {
     openapi_spec_path     = "../contracts/try-it-now-sandbox.openapi.yml"
     expose_paths          = ["/scenarios"]
-    merge_spec_path       = "../contracts/rcc-courthouses.openapi.yml"
     display_name          = "Try It Now — Refdata Court Hearing Courthouses"
     path                  = "amp/try/rcc"
     service_url           = "https://amp-try-it-now.demo.platform.hmcts.net/rcc"
@@ -95,7 +93,6 @@ apis = {
   pcd = {
     openapi_spec_path = "../contracts/try-it-now-sandbox.openapi.yml"
     expose_paths      = ["/scenarios"]
-    merge_spec_path   = "../contracts/pcd-case-details.openapi.yml"
 
     display_name = "Try It Now — Crime Prosecution Case Details"
     path         = "amp/try/pcd"
@@ -113,7 +110,6 @@ apis = {
   dl = {
     openapi_spec_path = "../contracts/try-it-now-sandbox.openapi.yml"
     expose_paths      = ["/scenarios"]
-    merge_spec_path   = "../contracts/dl-defendant-details.openapi.yml"
 
     display_name = "Try It Now — Crime Defendant Details"
     path         = "amp/try/dl"
@@ -131,7 +127,6 @@ apis = {
   pcr = {
     openapi_spec_path = "../contracts/try-it-now-sandbox.openapi.yml"
     expose_paths      = ["/scenarios"]
-    merge_spec_path   = "../contracts/pcr-hearing-results.openapi.yml"
 
     display_name = "Try It Now — Crime Results Prison Court Register"
     path         = "amp/try/pcr"
@@ -149,7 +144,6 @@ apis = {
   hrds = {
     openapi_spec_path = "../contracts/try-it-now-sandbox.openapi.yml"
     expose_paths      = ["/scenarios"]
-    merge_spec_path   = "../contracts/hrds-document-subscription.openapi.yml"
 
     display_name = "Try It Now — Crime Hearing Results Document Subscription"
     path         = "amp/try/hrds"

@@ -38,10 +38,11 @@ One API, made of two specs merged at import time:
 
 * `../contracts/try-it-now-sandbox.openapi.yml` — `GET /scenarios`, the discovery endpoint. The
   same file for every API.
-* the demonstrated API's own contract, vendored at a pinned version: `rcc-courthouses.openapi.yml`
-  for `rcc`, `slc-courtschedule.openapi.yml` for `slc`.
+* the demonstrated API's own contract, read from its `api-cp-*` repository at the release tag
+  pinned in `contracts.tf`.
 
-`expose_paths` allow-lists what is taken from the first; everything in the second is published.
+`expose_paths` allow-lists what is taken from the first; everything in the second is published,
+except operations listed in its `exclude_operations`.
 Schemas are merged, and `merge()` resolves a collision by silently letting one side win — so
 every schema in the sandbox contract is prefixed `Sandbox`, which makes a collision impossible
 rather than something to re-verify each time an API is added. `ErrorResponse` is the one that
