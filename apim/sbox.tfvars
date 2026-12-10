@@ -100,11 +100,6 @@ apis = {
     # public product.
     expose_paths = ["/scenarios"]
 
-    # The API being demonstrated: a vendored copy of api-cp-refdata-courthearing-courthouses at
-    # v1.1.1. Its paths and schemas are merged into the imported document so a consumer sees one
-    # API rather than two half-APIs.
-    merge_spec_path = "../contracts/rcc-courthouses.openapi.yml"
-
     display_name = "Try It Now — Refdata Court Hearing Courthouses"
     path         = "amp/try/rcc"
 
@@ -136,7 +131,6 @@ apis = {
   slc = {
     openapi_spec_path = "../contracts/try-it-now-sandbox.openapi.yml"
     expose_paths      = ["/scenarios"]
-    merge_spec_path   = "../contracts/slc-courtschedule.openapi.yml"
 
     display_name = "Try It Now — Crime Scheduling and Listing Court Schedule"
     path         = "amp/try/slc"
@@ -159,7 +153,6 @@ apis = {
   pcd = {
     openapi_spec_path = "../contracts/try-it-now-sandbox.openapi.yml"
     expose_paths      = ["/scenarios"]
-    merge_spec_path   = "../contracts/pcd-case-details.openapi.yml"
 
     display_name = "Try It Now — Crime Prosecution Case Details"
     path         = "amp/try/pcd"
@@ -177,7 +170,6 @@ apis = {
   dl = {
     openapi_spec_path = "../contracts/try-it-now-sandbox.openapi.yml"
     expose_paths      = ["/scenarios"]
-    merge_spec_path   = "../contracts/dl-defendant-details.openapi.yml"
 
     display_name = "Try It Now — Crime Defendant Details"
     path         = "amp/try/dl"
@@ -195,7 +187,6 @@ apis = {
   pcr = {
     openapi_spec_path = "../contracts/try-it-now-sandbox.openapi.yml"
     expose_paths      = ["/scenarios"]
-    merge_spec_path   = "../contracts/pcr-hearing-results.openapi.yml"
 
     display_name = "Try It Now — Crime Results Prison Court Register"
     path         = "amp/try/pcr"
@@ -213,7 +204,6 @@ apis = {
   hrds = {
     openapi_spec_path = "../contracts/try-it-now-sandbox.openapi.yml"
     expose_paths      = ["/scenarios"]
-    merge_spec_path   = "../contracts/hrds-document-subscription.openapi.yml"
 
     display_name = "Try It Now — Crime Hearing Results Document Subscription"
     path         = "amp/try/hrds"

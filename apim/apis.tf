@@ -4,16 +4,6 @@ locals {
     api_key => yamldecode(file(api.openapi_spec_path))
   }
 
-  # The demonstrated API's own contract, where one is configured.
-  #
-  # Keyed only where merge_spec_path is set. A null-valued entry would force every later lookup
-  # through a conditional, and HCL will not unify {} with a populated object.
-  merge_specs = {
-    for api_key, api in var.apis :
-    api_key => yamldecode(file(api.merge_spec_path))
-    if api.merge_spec_path != null
-  }
-
   # What APIM actually publishes: the allow-listed paths from the sandbox contract, plus every
   # path from the demonstrated one. Unset expose_paths means publish the lot.
   combined_paths = {
@@ -43,8 +33,7 @@ locals {
   }
 
   # Declared only in the copy imported into APIM, so the portal's Try it shows them as pre-filled
-  # boxes. The specs themselves are untouched - the demonstrated one is a vendored copy of a
-  # published tag and must stay identical to it below the provenance header.
+  # boxes. The specs themselves are untouched.
   try_it_headers = [
     {
       name        = "Authorization"
