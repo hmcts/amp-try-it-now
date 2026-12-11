@@ -5,6 +5,3 @@ pgsql_subnet_suffix = "expanded"
 
 # As in ITHC, the daily cap alert is a log search alert.
 alert_limit_reached = true
-
-# First apply only: amp-perftest-mi does not exist yet. Remove once it does, to give it vault access.
-grant_identity_vault_access = false
