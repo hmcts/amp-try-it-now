@@ -1,15 +1,12 @@
 # Contracts
 
-Two kinds of file, and they are maintained in opposite ways.
+`try-it-now-sandbox.openapi.yml` is this engine's own discovery endpoint. It is hand-written here,
+and it must track `ScenariosController`.
 
-| File | What it is | Maintained by |
-|---|---|---|
-| `try-it-now-sandbox.openapi.yml` | This engine's own discovery endpoint | Hand-written here, and it must track `ScenariosController` |
-| `rcc-courthouses.openapi.yml` | The real API the `rcc` sandbox demonstrates | **Vendored.** A copy of a published `api-cp-*` tag — do not edit |
-| `slc-courtschedule.openapi.yml` | The real API the `slc` sandbox demonstrates | **Vendored**, and from the published *artefact* rather than the api-cp repository — the two differ. Its header says why |
-
-APIM merges one of each into a single published API, so a consumer sees the sandbox plumbing and
-the real shape together rather than two half-APIs. See `../apim/README.md`.
+The contract of each API a sandbox demonstrates is not kept here. Terraform reads it from the
+API's own `api-cp-*` repository at the release tag pinned in `../apim/contracts.tf`, and APIM
+merges it with the sandbox contract into a single published API, so a consumer sees the sandbox
+plumbing and the real shape together rather than two half-APIs. See `../apim/README.md`.
 
 ## The sandbox contract describes this engine, not try-slc
 
@@ -32,17 +29,13 @@ contract.
 
 ## Adding an API
 
-1. Vendor its `api-cp-*` spec at a pinned tag, with the provenance header the rcc file has.
+1. Add its repository and release tag to `../apim/contracts.tf`, under the same short code.
 2. Add the entry to `src/main/resources/registry/apis.yaml` and its fixtures.
 3. Add a product and an API to `../apim/*.tfvars`, keyed by the same short code.
 4. Register its resource app in `external-entra-id` before that environment runs `ENTRA`.
 
-## Why there is no verify task
+## Moving to a newer contract
 
-try-slc guards its vendored copy with `verifySlcContract`, which diffs against the `api-cp` jar on
-its classpath. This engine has no such jar and should not get one: nothing in `src/main/java` names
-an individual API, which is exactly what lets one deployment serve many. A per-API compile
-dependency would undo that at the first of the hundred APIs this is meant to carry.
-
-The cost is that a vendored copy can drift from its upstream tag unnoticed. The provenance header
-in each file records the exact tag and the command to re-fetch it.
+Renovate raises a pull request that changes the tag in `../apim/contracts.tf` when an API
+publishes a new release. The pull request's plan shows what changes in APIM for each environment.
+These pull requests are not merged automatically.

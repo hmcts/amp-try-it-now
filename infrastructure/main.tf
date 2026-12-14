@@ -71,7 +71,7 @@ module "vault" {
   resource_group_name                  = azurerm_resource_group.rg.name
   product_group_name                   = "DTS API Marketplace"
   common_tags                          = local.tags
-  managed_identity_object_id           = var.create_managed_identity ? azurerm_user_assigned_identity.amp[0].principal_id : data.azurerm_user_assigned_identity.amp[0].principal_id
+  managed_identity_object_id           = !var.grant_identity_vault_access ? "" : var.create_managed_identity ? azurerm_user_assigned_identity.amp[0].principal_id : data.azurerm_user_assigned_identity.amp[0].principal_id
   create_managed_identity              = false
   additional_managed_identities_access = var.additional_managed_identities_access
   jenkins_object_id                    = data.azurerm_user_assigned_identity.jenkins.principal_id
@@ -104,7 +104,7 @@ module "postgresql_flexible" {
     { name : "tryitnow" }
   ]
 
-  pgsql_version = "16"
+  pgsql_version = var.pgsql_version
   pgsql_sku     = var.pgsql_sku
 }
 

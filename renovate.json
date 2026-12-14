@@ -3,5 +3,26 @@
   "extends": [
     "local>hmcts/.github:renovate-config",
     "local>hmcts/.github//renovate/automerge-minor"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "API contracts published to APIM by each sandbox",
+      "managerFilePatterns": ["/^apim/contracts\\.tf$/"],
+      "matchStrings": [
+        "repo\\s*=\\s*\"(?<depName>[^\"]+)\"\\s*\\n\\s*tag\\s*=\\s*\"(?<currentValue>[^\"]+)\""
+      ],
+      "packageNameTemplate": "hmcts/{{{depName}}}",
+      "datasourceTemplate": "github-releases"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "A contract change is published to APIM, so it is reviewed rather than merged automatically",
+      "matchManagers": ["custom.regex"],
+      "matchFileNames": ["apim/contracts.tf"],
+      "automerge": false,
+      "groupName": null
+    }
   ]
 }

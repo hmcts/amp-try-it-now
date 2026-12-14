@@ -63,7 +63,7 @@ and refusing — the beans behind them are conditional on the self-issued realm.
 
 ```bash
 docker run -d --name tin-pg -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=tryitnow \
-  -p 55432:5432 postgres:16-alpine
+  -p 55432:5432 postgres:18-alpine
 
 ./gradlew bootRun
 ```
