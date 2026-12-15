@@ -66,6 +66,7 @@ locals {
       "sps-api-mgmt-sbox"     = "/subscriptions/bd2864ed-4f3e-45ed-9c6a-8d179674bab1/resourceGroups/rg-sps-platform-sbox/providers/Microsoft.ApiManagement/service/sps-api-mgmt-sbox/products/try-it-now-cp-crime-results-pcr/groups/administrators"
       "sps-api-mgmt-demo"     = "/subscriptions/058bf954-ac1f-462b-bca4-42a30314bd74/resourceGroups/rg-sps-platform-demo/providers/Microsoft.ApiManagement/service/sps-api-mgmt-demo/products/try-it-now-cp-crime-results-pcr/groups/administrators"
       "sps-api-mgmt-perftest" = "/subscriptions/4e0267c8-d18a-460b-8707-496f0b36954d/resourceGroups/rg-sps-platform-perftest/providers/Microsoft.ApiManagement/service/sps-api-mgmt-perftest/products/try-it-now-cp-crime-results-pcr/groups/administrators"
+      "sps-api-mgmt-ithc"     = "/subscriptions/3939bf63-a2a9-404f-a023-0d21f1f14548/resourceGroups/rg-sps-platform-ithc/providers/Microsoft.ApiManagement/service/sps-api-mgmt-ithc/products/try-it-now-cp-crime-results-pcr/groups/administrators"
     }
 
     # prod is added after hrds is in apim/prod.tfvars and its first apply has run.
@@ -74,6 +75,7 @@ locals {
       "sps-api-mgmt-sbox"     = "/subscriptions/bd2864ed-4f3e-45ed-9c6a-8d179674bab1/resourceGroups/rg-sps-platform-sbox/providers/Microsoft.ApiManagement/service/sps-api-mgmt-sbox/products/try-it-now-cp-crime-hearing-results/groups/administrators"
       "sps-api-mgmt-demo"     = "/subscriptions/058bf954-ac1f-462b-bca4-42a30314bd74/resourceGroups/rg-sps-platform-demo/providers/Microsoft.ApiManagement/service/sps-api-mgmt-demo/products/try-it-now-cp-crime-hearing-results/groups/administrators"
       "sps-api-mgmt-perftest" = "/subscriptions/4e0267c8-d18a-460b-8707-496f0b36954d/resourceGroups/rg-sps-platform-perftest/providers/Microsoft.ApiManagement/service/sps-api-mgmt-perftest/products/try-it-now-cp-crime-hearing-results/groups/administrators"
+      "sps-api-mgmt-ithc"     = "/subscriptions/3939bf63-a2a9-404f-a023-0d21f1f14548/resourceGroups/rg-sps-platform-ithc/providers/Microsoft.ApiManagement/service/sps-api-mgmt-ithc/products/try-it-now-cp-crime-hearing-results/groups/administrators"
     }
   }
 
