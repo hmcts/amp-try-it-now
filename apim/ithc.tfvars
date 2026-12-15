@@ -2,7 +2,7 @@
 # and aat, so the Entra values match demo.tfvars; only the instance and the backend host change.
 #
 # The first apply fails on the administrators group APIM attaches to each new product. Add the
-# four sps-api-mgmt-ithc entries to imports.tf from those errors and apply again.
+# six sps-api-mgmt-ithc entries to imports.tf from those errors and apply again.
 
 api_mgmt_rg   = "rg-sps-platform-ithc"
 api_mgmt_name = "sps-api-mgmt-ithc"
@@ -40,6 +40,26 @@ apim_products = {
 
   dl = {
     name = "try-it-now-cp-crime-defendant-details"
+
+    subscription_required         = true
+    subscriptions_limit           = 20
+    approval_required             = false
+    published                     = true
+    product_access_control_groups = ["developers", "administrators", "guests"]
+  }
+
+  pcr = {
+    name = "try-it-now-cp-crime-results-pcr"
+
+    subscription_required         = true
+    subscriptions_limit           = 20
+    approval_required             = false
+    published                     = true
+    product_access_control_groups = ["developers", "administrators", "guests"]
+  }
+
+  hrds = {
+    name = "try-it-now-cp-crime-hearing-results"
 
     subscription_required         = true
     subscriptions_limit           = 20
@@ -106,6 +126,40 @@ apis = {
 
     # amp-api-try-dl, created by external-entra-id#52.
     entra_audience      = "f78066dd-0406-465b-9d9e-6073f5f8925b"
+    required_roles      = ["app.read"]
+    try_it_auth_headers = true
+  }
+
+  pcr = {
+    openapi_spec_path = "../contracts/try-it-now-sandbox.openapi.yml"
+    expose_paths      = ["/scenarios"]
+
+    display_name = "Try It Now — Crime Results Prison Court Register"
+    path         = "amp/try/pcr"
+
+    service_url = "https://amp-try-it-now.ithc.platform.hmcts.net/pcr"
+
+    subscription_required = true
+
+    # amp-api-try-pcr, created by external-entra-id#85.
+    entra_audience      = "e707b00e-0056-4100-9c33-6da4654d42ce"
+    required_roles      = ["app.read"]
+    try_it_auth_headers = true
+  }
+
+  hrds = {
+    openapi_spec_path = "../contracts/try-it-now-sandbox.openapi.yml"
+    expose_paths      = ["/scenarios"]
+
+    display_name = "Try It Now — Crime Hearing Results Document Subscription"
+    path         = "amp/try/hrds"
+
+    service_url = "https://amp-try-it-now.ithc.platform.hmcts.net/hrds"
+
+    subscription_required = true
+
+    # amp-api-try-hrds, created by external-entra-id#91.
+    entra_audience      = "072bdc64-aff8-478c-b456-243842fad632"
     required_roles      = ["app.read"]
     try_it_auth_headers = true
   }
