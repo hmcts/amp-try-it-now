@@ -27,7 +27,7 @@ locals {
     }
     hrds = {
       repo = "api-cp-crime-hearing-results-document-subscription"
-      tag  = "v2.0.17"
+      tag  = "v2.0.18"
       # The sandbox is read-only, so operations that change data are not published.
       exclude_operations = [
         "createClientSubscription",
