@@ -57,3 +57,31 @@ apis:
       - id: getDefendantsByCase
         method: GET
         path: /defendants/cases/{caseURN}
+
+  - shortCode: pcr
+    title: Crime Results Prison Court Register
+    catalogueName: api-cp-crime-results-pcr
+    productId: cp-crime-results-pcr
+    role: app.read
+    audienceEnv: AUTH_AUDIENCE_PCR
+    operations:
+      - id: getPcrHearingResults
+        method: GET
+        path: /cases/{caseURN}/hearings/{hearingId}/defendants/{defendantId}
+
+  - shortCode: hrds
+    title: Crime Hearing Results Document Subscription
+    catalogueName: api-cp-crime-hearing-results-document-subscription
+    productId: cp-crime-hearing-results
+    role: app.read
+    audienceEnv: AUTH_AUDIENCE_HRDS
+    operations:
+      - id: GetEventTypes
+        method: GET
+        path: /event-types
+      - id: getClientSubscription
+        method: GET
+        path: /client-subscriptions/{clientSubscriptionId}
+      - id: getDocument
+        method: GET
+        path: /client-subscriptions/{clientSubscriptionId}/documents/{documentId}

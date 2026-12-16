@@ -142,11 +142,6 @@ variable "apis" {
 
     # Paths from openapi_spec_path to publish. Unset publishes all of them.
     expose_paths = optional(list(string))
-
-    # A second spec whose paths and schemas are merged into the imported document. This is how the
-    # API being demonstrated reaches APIM, so a consumer sees one API with the discovery endpoint
-    # and the real shape together rather than two half-APIs.
-    merge_spec_path = optional(string)
   }))
 
   validation {

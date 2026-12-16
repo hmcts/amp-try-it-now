@@ -56,6 +56,26 @@ apim_products = {
     published                     = true
     product_access_control_groups = ["developers", "administrators", "guests"]
   }
+
+  pcr = {
+    name = "try-it-now-cp-crime-results-pcr"
+
+    subscription_required         = true
+    subscriptions_limit           = 20
+    approval_required             = false
+    published                     = true
+    product_access_control_groups = ["developers", "administrators", "guests"]
+  }
+
+  hrds = {
+    name = "try-it-now-cp-crime-hearing-results"
+
+    subscription_required         = true
+    subscriptions_limit           = 20
+    approval_required             = false
+    published                     = true
+    product_access_control_groups = ["developers", "administrators", "guests"]
+  }
 }
 
 # ─── Entra validation ─────────────────────────────────────────────────────────────────────────
@@ -79,11 +99,6 @@ apis = {
     # belt and braces today - it matters when the admin surface lands, which must never reach the
     # public product.
     expose_paths = ["/scenarios"]
-
-    # The API being demonstrated: a vendored copy of api-cp-refdata-courthearing-courthouses at
-    # v1.1.1. Its paths and schemas are merged into the imported document so a consumer sees one
-    # API rather than two half-APIs.
-    merge_spec_path = "../contracts/rcc-courthouses.openapi.yml"
 
     display_name = "Try It Now — Refdata Court Hearing Courthouses"
     path         = "amp/try/rcc"
@@ -116,7 +131,6 @@ apis = {
   slc = {
     openapi_spec_path = "../contracts/try-it-now-sandbox.openapi.yml"
     expose_paths      = ["/scenarios"]
-    merge_spec_path   = "../contracts/slc-courtschedule.openapi.yml"
 
     display_name = "Try It Now — Crime Scheduling and Listing Court Schedule"
     path         = "amp/try/slc"
@@ -139,7 +153,6 @@ apis = {
   pcd = {
     openapi_spec_path = "../contracts/try-it-now-sandbox.openapi.yml"
     expose_paths      = ["/scenarios"]
-    merge_spec_path   = "../contracts/pcd-case-details.openapi.yml"
 
     display_name = "Try It Now — Crime Prosecution Case Details"
     path         = "amp/try/pcd"
@@ -157,7 +170,6 @@ apis = {
   dl = {
     openapi_spec_path = "../contracts/try-it-now-sandbox.openapi.yml"
     expose_paths      = ["/scenarios"]
-    merge_spec_path   = "../contracts/dl-defendant-details.openapi.yml"
 
     display_name = "Try It Now — Crime Defendant Details"
     path         = "amp/try/dl"
@@ -168,6 +180,40 @@ apis = {
 
     # amp-api-try-dl, created by external-entra-id#52.
     entra_audience      = "b8faaf57-466a-4d5d-8a4b-33114575d4e5"
+    required_roles      = ["app.read"]
+    try_it_auth_headers = true
+  }
+
+  pcr = {
+    openapi_spec_path = "../contracts/try-it-now-sandbox.openapi.yml"
+    expose_paths      = ["/scenarios"]
+
+    display_name = "Try It Now — Crime Results Prison Court Register"
+    path         = "amp/try/pcr"
+
+    service_url = "https://amp-try-it-now.sandbox.platform.hmcts.net/pcr"
+
+    subscription_required = true
+
+    # amp-api-try-pcr, created by external-entra-id#85.
+    entra_audience      = "0085bb75-4f9c-4d89-a878-3a908e1c5a7d"
+    required_roles      = ["app.read"]
+    try_it_auth_headers = true
+  }
+
+  hrds = {
+    openapi_spec_path = "../contracts/try-it-now-sandbox.openapi.yml"
+    expose_paths      = ["/scenarios"]
+
+    display_name = "Try It Now — Crime Hearing Results Document Subscription"
+    path         = "amp/try/hrds"
+
+    service_url = "https://amp-try-it-now.sandbox.platform.hmcts.net/hrds"
+
+    subscription_required = true
+
+    # amp-api-try-hrds, created by external-entra-id#91.
+    entra_audience      = "db705224-6151-4c4b-8cd1-a34f930cea50"
     required_roles      = ["app.read"]
     try_it_auth_headers = true
   }
