@@ -4,16 +4,6 @@ locals {
     api_key => yamldecode(file(api.openapi_spec_path))
   }
 
-  # The demonstrated API's own contract, where one is configured.
-  #
-  # Keyed only where merge_spec_path is set. A null-valued entry would force every later lookup
-  # through a conditional, and HCL will not unify {} with a populated object.
-  merge_specs = {
-    for api_key, api in var.apis :
-    api_key => yamldecode(file(api.merge_spec_path))
-    if api.merge_spec_path != null
-  }
-
   # What APIM actually publishes: the allow-listed paths from the sandbox contract, plus every
   # path from the demonstrated one. Unset expose_paths means publish the lot.
   combined_paths = {
@@ -27,6 +17,58 @@ locals {
     )
   }
 
+  # The registry and the fixtures the engine itself answers /scenarios from.
+  #
+  # The discovery contract is one file shared by every API, so any example written into it is
+  # published on all of them. Taking the values from the engine's own sources instead means the
+  # example a consumer reads and the response they get back cannot disagree.
+  registry = {
+    for api in yamldecode(file("${path.module}/../src/main/resources/registry/apis.yaml")).apis :
+    api.shortCode => api
+  }
+
+  first_scenarios = {
+    for api_key, api in var.apis :
+    api_key => jsondecode(file("${path.module}/../src/main/resources/fixtures/${api_key}.json")).scenarios[0]
+  }
+
+  # Which property of which discovery schema carries this API's example.
+  discovery_examples = {
+    for api_key, api in var.apis :
+    api_key => {
+      SandboxCatalogue = {
+        api   = api_key
+        title = local.registry[api_key].title
+      }
+      SandboxScenario = {
+        request   = "${local.first_scenarios[api_key].method} /${api_key}${local.first_scenarios[api_key].path}"
+        operation = local.first_scenarios[api_key].operationId
+      }
+    }
+  }
+
+  discovery_schemas = {
+    for api_key, api in var.apis :
+    api_key => merge(
+      local.api_specs[api_key].components.schemas,
+      {
+        for schema_name, examples in local.discovery_examples[api_key] :
+        schema_name => merge(local.api_specs[api_key].components.schemas[schema_name], {
+          properties = merge(
+            local.api_specs[api_key].components.schemas[schema_name].properties,
+            {
+              for property, example in examples :
+              property => merge(
+                local.api_specs[api_key].components.schemas[schema_name].properties[property],
+                { example = example }
+              )
+            }
+          )
+        })
+      }
+    )
+  }
+
   # Schemas from both specs.
   #
   # merge() resolves a collision by letting the second win, silently - it would publish a schema
@@ -37,14 +79,13 @@ locals {
   combined_schemas = {
     for api_key, api in var.apis :
     api_key => merge(
-      try(local.api_specs[api_key].components.schemas, {}),
+      local.discovery_schemas[api_key],
       try(local.merge_specs[api_key].components.schemas, {})
     )
   }
 
   # Declared only in the copy imported into APIM, so the portal's Try it shows them as pre-filled
-  # boxes. The specs themselves are untouched - the demonstrated one is a vendored copy of a
-  # published tag and must stay identical to it below the provenance header.
+  # boxes. The specs themselves are untouched.
   try_it_headers = [
     {
       name        = "Authorization"
@@ -82,6 +123,32 @@ locals {
     )
   }
 
+  # Shared parameters, which pcr's contract references by $ref. Same reasoning as responses.
+  combined_parameters = {
+    for api_key, api in var.apis :
+    api_key => merge(
+      try(local.api_specs[api_key].components.parameters, {}),
+      try(local.merge_specs[api_key].components.parameters, {})
+    )
+  }
+
+  # Shared headers and named examples, which hrds's contract references by $ref. Same reasoning as responses.
+  combined_headers = {
+    for api_key, api in var.apis :
+    api_key => merge(
+      try(local.api_specs[api_key].components.headers, {}),
+      try(local.merge_specs[api_key].components.headers, {})
+    )
+  }
+
+  combined_examples = {
+    for api_key, api in var.apis :
+    api_key => merge(
+      try(local.api_specs[api_key].components.examples, {}),
+      try(local.merge_specs[api_key].components.examples, {})
+    )
+  }
+
   # info and servers come from the sandbox contract. APIM overrides the backend with service_url
   # anyway, so the demonstrated spec's templated server block is deliberately dropped - it names
   # a host that does not exist and a {version} variable nothing here substitutes.
@@ -93,7 +160,10 @@ locals {
         try(local.api_specs[api_key].components, {}),
         { schemas = local.combined_schemas[api_key] },
         # Filtered rather than branched, so APIs without responses keep an identical document.
-        { for section, value in { responses = local.combined_responses[api_key] } : section => value if length(value) > 0 }
+        { for section, value in { responses = local.combined_responses[api_key] } : section => value if length(value) > 0 },
+        { for section, value in { parameters = local.combined_parameters[api_key] } : section => value if length(value) > 0 },
+        { for section, value in { headers = local.combined_headers[api_key] } : section => value if length(value) > 0 },
+        { for section, value in { examples = local.combined_examples[api_key] } : section => value if length(value) > 0 }
       )
     })
   }

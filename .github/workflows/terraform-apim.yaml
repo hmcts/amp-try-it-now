@@ -7,8 +7,7 @@
 #   * it works in apim/, not infrastructure/. infrastructure/ belongs to the CNP Jenkins pipeline,
 #     which runs its own terraform there for the key vault and Postgres. One directory cannot hold
 #     two configurations with two backends and two variable sets.
-#   * it watches both contracts, because both are inputs to the import: the sandbox contract and
-#     the vendored copy of the demonstrated API's spec.
+#   * it watches contracts/, because the sandbox contract is an input to the import.
 #   * prod is its own job, after every non-prod environment has applied. On a merge to master the
 #     order is sbox + demo (parallel), then prod. A pull request only plans all three.
 #

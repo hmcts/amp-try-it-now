@@ -13,16 +13,13 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 import java.util.UUID;
-import java.util.regex.Pattern;
 
 // Runs before ApiAuthFilter so refusals carry the ID too.
 @Component
 @Order(Ordered.HIGHEST_PRECEDENCE)
 public class TracingFilter extends OncePerRequestFilter {
 
-    public static final String CORRELATION_ID_KEY = "X-Correlation-Id";
-
-    private static final Pattern VALID_CORRELATION_ID = Pattern.compile("[A-Za-z0-9._-]{1,64}");
+    private static final String RESOLVED_ID = TracingFilter.class.getName() + ".resolvedId";
 
     @Override
     protected boolean shouldNotFilter(@Nonnull final HttpServletRequest request) {
@@ -34,23 +31,30 @@ public class TracingFilter extends OncePerRequestFilter {
     }
 
     @Override
+    protected boolean shouldNotFilterErrorDispatch() {
+        return false;
+    }
+
+    @Override
     protected void doFilterInternal(@Nonnull final HttpServletRequest request,
                                     @Nonnull final HttpServletResponse response,
                                     @Nonnull final FilterChain filterChain) throws ServletException, IOException {
         try {
             final String correlationId = getCorrelationId(request);
-            MDC.put(CORRELATION_ID_KEY, correlationId);
-            response.setHeader(CORRELATION_ID_KEY, correlationId);
+            request.setAttribute(RESOLVED_ID, correlationId);
+            MDC.put(CorrelationId.HEADER, correlationId);
+            response.setHeader(CorrelationId.HEADER, correlationId);
             filterChain.doFilter(request, response);
         } finally {
-            MDC.remove(CORRELATION_ID_KEY);
+            MDC.remove(CorrelationId.HEADER);
         }
     }
 
     private String getCorrelationId(final HttpServletRequest request) {
-        final String existingId = request.getHeader(CORRELATION_ID_KEY);
-        return existingId != null && VALID_CORRELATION_ID.matcher(existingId).matches()
-                ? existingId
-                : UUID.randomUUID().toString();
+        if (request.getAttribute(RESOLVED_ID) instanceof String resolved) {
+            return resolved;
+        }
+        final String existingId = request.getHeader(CorrelationId.HEADER);
+        return CorrelationId.isValid(existingId) ? existingId : UUID.randomUUID().toString();
     }
 }
