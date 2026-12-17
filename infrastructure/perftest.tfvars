@@ -5,3 +5,6 @@ pgsql_subnet_suffix = "expanded"
 
 # As in ITHC, the daily cap alert is a log search alert.
 alert_limit_reached = true
+
+pgsql_version = "18"
+pgsql_sku     = "GP_Standard_D2ds_v5"
