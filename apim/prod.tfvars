@@ -41,6 +41,26 @@ apim_products = {
     published                     = true
     product_access_control_groups = ["developers", "administrators", "guests"]
   }
+
+  pcr = {
+    name = "try-it-now-cp-crime-results-pcr"
+
+    subscription_required         = true
+    subscriptions_limit           = 20
+    approval_required             = false
+    published                     = true
+    product_access_control_groups = ["developers", "administrators", "guests"]
+  }
+
+  hrds = {
+    name = "try-it-now-cp-crime-hearing-results"
+
+    subscription_required         = true
+    subscriptions_limit           = 20
+    approval_required             = false
+    published                     = true
+    product_access_control_groups = ["developers", "administrators", "guests"]
+  }
 }
 
 entra_tenant_id = "0d0315f6-3c04-4edb-ac37-b05f580cc122"
@@ -98,5 +118,39 @@ apis = {
     entra_audience        = "7bffe402-e979-443e-8703-7b5a4e90d5c0"
     required_roles        = ["app.read"]
     try_it_auth_headers   = true
+  }
+
+  pcr = {
+    openapi_spec_path = "../contracts/try-it-now-sandbox.openapi.yml"
+    expose_paths      = ["/scenarios"]
+
+    display_name = "Try It Now — Crime Results Prison Court Register"
+    path         = "amp/try/pcr"
+
+    service_url = "https://amp-try-it-now.platform.hmcts.net/pcr"
+
+    subscription_required = true
+
+    # amp-api-try-pcr, created by external-entra-id#88.
+    entra_audience      = "a6fed862-1d57-4d1c-adb1-fa6aaabf564a"
+    required_roles      = ["app.read"]
+    try_it_auth_headers = true
+  }
+
+  hrds = {
+    openapi_spec_path = "../contracts/try-it-now-sandbox.openapi.yml"
+    expose_paths      = ["/scenarios"]
+
+    display_name = "Try It Now — Crime Hearing Results Document Subscription"
+    path         = "amp/try/hrds"
+
+    service_url = "https://amp-try-it-now.platform.hmcts.net/hrds"
+
+    subscription_required = true
+
+    # amp-api-try-hrds, created by external-entra-id#95.
+    entra_audience      = "b2f18447-0e80-4361-8522-54c202419912"
+    required_roles      = ["app.read"]
+    try_it_auth_headers = true
   }
 }
