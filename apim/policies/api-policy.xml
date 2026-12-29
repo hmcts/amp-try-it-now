@@ -31,12 +31,10 @@
 <policies>
     <inbound>
         <base />
-        <set-header name="X-Correlation-Id" exists-action="skip">
-            <value>@(context.RequestId.ToString())</value>
-        </set-header>
+        <rate-limit-by-key calls="30" renewal-period="60" counter-key="@((context.Subscription?.Key ?? context.Request.IpAddress) + &quot;:${counter_key}&quot;)" />
         <choose>
             <when condition="@(context.Operation.UrlTemplate == &quot;/scenarios&quot;)" />
-            <when condition="@(context.Request.Headers.ContainsKey(&quot;Authorization&quot;))">
+            <otherwise>
                 <validate-jwt header-name="Authorization" failed-validation-httpcode="401" failed-validation-error-message="Your JWT token failed CNP validation! ">
                     <openid-config url="https://login.microsoftonline.com/${entra_tenant_id}/v2.0/.well-known/openid-configuration" />
                     <audiences>
@@ -56,18 +54,8 @@
                         </claim>
                     </required-claims>
                 </validate-jwt>
-            </when>
-            <otherwise>
-                <return-response>
-                    <set-status code="401" reason="Unauthorized" />
-                    <set-header name="Content-Type" exists-action="override">
-                        <value>application/json</value>
-                    </set-header>
-                    <set-body>{"error":"Missing CNP Authorization header."}</set-body>
-                </return-response>
             </otherwise>
         </choose>
-        <rate-limit-by-key calls="30" renewal-period="60" counter-key="@((context.Subscription?.Key ?? context.Request.IpAddress) + &quot;:${counter_key}&quot;)" />
         <quota-by-key calls="500" renewal-period="86400" counter-key="@((context.Subscription?.Key ?? context.Request.IpAddress) + &quot;:${counter_key}&quot;)" />
     </inbound>
     <backend>
